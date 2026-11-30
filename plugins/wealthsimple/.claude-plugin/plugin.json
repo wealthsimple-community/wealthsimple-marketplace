@@ -1,0 +1,18 @@
+{
+  "name": "wealthsimple",
+  "displayName": "Wealthsimple",
+  "version": "1.0.0",
+  "description": "View your Wealthsimple accounts, balances, spending, and transactions.",
+  "author": {
+    "name": "Wealthsimple",
+    "url": "https://www.wealthsimple.com/en-ca"
+  },
+  "homepage": "https://mcp.wealthsimple.com/docs",
+  "repository": "https://github.com/wealthsimple-community/wealthsimple-marketplace",
+  "license": "MIT",
+  "keywords": ["wealthsimple", "personal finance", "balances", "spending", "transactions"],
+  "icon": "./.claude-plugin/icon.png",
+  "privacyPolicyUrl": "https://www.wealthsimple.com/en-ca/legal/privacy",
+  "documentationUrl": "https://mcp.wealthsimple.com/docs",
+  "supportUrl": "https://www.wealthsimple.com/en-ca/contact"
+}

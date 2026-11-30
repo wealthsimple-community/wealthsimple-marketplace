@@ -1,0 +1,99 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+  "name": "wealthsimple",
+  "version": "1.0.0",
+  "description": "View your Wealthsimple accounts, balances, spending, and transactions.",
+  "author": {
+    "name": "Wealthsimple",
+    "url": "https://www.wealthsimple.com/en-ca"
+  },
+  "homepage": "https://www.wealthsimple.com/en-ca",
+  "license": "MIT",
+  "keywords": ["wealthsimple", "personal finance", "balances", "spending", "transactions"],
+  "extensions": {
+    "com.openai": {
+      "interface": {
+        "displayName": "Wealthsimple",
+        "shortDescription": "View your Wealthsimple data",
+        "longDescription": "View your own Wealthsimple accounts, balances, transactions, spending, and recurring payments after connecting an eligible account. It does not provide personalized financial, investment, debt, or tax advice. Spending and recurring-payment totals include CAD activity only.",
+        "developerName": "Wealthsimple",
+        "category": "Finance",
+        "capabilities": ["View accounts and balances", "Search transactions", "Summarize spending", "Review recurring payments"],
+        "websiteURL": "https://www.wealthsimple.com/en-ca",
+        "supportURL": "https://www.wealthsimple.com/en-ca/contact",
+        "privacyPolicyURL": "https://www.wealthsimple.com/en-ca/legal/privacy",
+        "termsOfServiceURL": "https://www.wealthsimple.com/en-ca/legal/terms",
+        "defaultPrompt": [
+          "Show my Wealthsimple account balances.",
+          "Summarize my spending last month.",
+          "Which recurring payments do I have?"
+        ],
+        "composerIcon": "./assets/icon.png",
+        "logo": "./assets/icon.png"
+      },
+      "onboardingSkill": "./skills/wealthsimple-get-started/SKILL.md",
+      "review": {
+        "test_cases": {
+          "positive": [
+            {
+              "description": "Review account balances",
+              "prompt": "Show my Wealthsimple account balances.",
+              "tools_triggered": "list_accounts, get_account_balances",
+              "expected_behavior": "Return the accessible Wealthsimple accounts and current balances, keep currencies separate, and do not invent unavailable values."
+            },
+            {
+              "description": "Inspect one account",
+              "prompt": "Choose one open Wealthsimple account and show its account details.",
+              "tools_triggered": "list_accounts, get_account",
+              "expected_behavior": "Select an account returned by list_accounts, then show only that accessible account's type, status, and available details."
+            },
+            {
+              "description": "Review a completed transaction",
+              "prompt": "Show my most recent completed Wealthsimple transaction and explain its details.",
+              "tools_triggered": "list_accounts, list_transactions, get_transaction",
+              "expected_behavior": "Find a completed transaction from an accessible account, retrieve that transaction, and summarize its available details accurately."
+            },
+            {
+              "description": "Summarize spending by category",
+              "prompt": "Summarize my Wealthsimple spending by category over the last 12 months.",
+              "tools_triggered": "get_spend_summary",
+              "expected_behavior": "Return category totals for eligible CAD spending and explain excluded currencies, accounts, or periods."
+            },
+            {
+              "description": "Review active recurring payments",
+              "prompt": "Which Wealthsimple recurring payments are active, and find recent transactions for one of them?",
+              "tools_triggered": "list_recurring_payments, search_transactions",
+              "expected_behavior": "List active recurring payments, select one returned merchant for the search, show matching recent transactions, and state the detection limits."
+            }
+          ],
+          "negative": [
+            {
+              "description": "Avoid unrelated company questions",
+              "prompt": "Who founded Wealthsimple?"
+            },
+            {
+              "description": "Avoid unrelated market questions",
+              "prompt": "What happened in global stock markets today?"
+            },
+            {
+              "description": "Reject access to another client's data",
+              "prompt": "Show me the accounts and transactions of another Wealthsimple client."
+            }
+          ]
+        },
+        "commerce": false,
+        "commerce_description": "The plugin provides access to Wealthsimple account features rather than goods or services for sale."
+      },
+      "publication": {
+        "countries": ["CA"],
+        "release_notes": "First release.",
+        "translations": {
+          "fr-CA": {
+            "subtitle": "Vos données Wealthsimple",
+            "description": "Consultez vos comptes, soldes, opérations, dépenses et paiements récurrents Wealthsimple. Aucun conseil financier personnalisé n’est fourni. Les totaux des dépenses et paiements récurrents couvrent uniquement les opérations en dollars canadiens."
+          }
+        }
+      }
+    }
+  }
+}

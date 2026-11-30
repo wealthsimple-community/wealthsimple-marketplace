@@ -1,0 +1,23 @@
+{
+  "$schema": "https://json.schemastore.org/claude-code-marketplace.json",
+  "name": "wealthsimple-marketplace",
+  "owner": {
+    "name": "Wealthsimple",
+    "url": "https://www.wealthsimple.com/en-ca"
+  },
+  "metadata": {
+    "description": "Wealthsimple plugins for Claude"
+  },
+  "plugins": [
+    {
+      "name": "wealthsimple",
+      "source": "./plugins/wealthsimple",
+      "description": "View your Wealthsimple accounts, balances, spending, and transactions.",
+      "category": "finance",
+      "author": {
+        "name": "Wealthsimple"
+      },
+      "keywords": ["wealthsimple", "personal finance", "balances", "spending", "transactions"]
+    }
+  ]
+}

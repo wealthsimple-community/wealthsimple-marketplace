@@ -1,0 +1,8 @@
+{
+  "mcpServers": {
+    "wealthsimple": {
+      "type": "http",
+      "url": "https://mcp.wealthsimple.com/mcp"
+    }
+  }
+}

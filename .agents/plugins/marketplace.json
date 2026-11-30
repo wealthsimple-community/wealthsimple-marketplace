@@ -1,0 +1,20 @@
+{
+  "name": "wealthsimple-marketplace",
+  "interface": {
+    "displayName": "Wealthsimple Marketplace"
+  },
+  "plugins": [
+    {
+      "name": "wealthsimple",
+      "source": {
+        "source": "local",
+        "path": "./plugins/wealthsimple"
+      },
+      "policy": {
+        "installation": "AVAILABLE",
+        "authentication": "ON_INSTALL"
+      },
+      "category": "Finance"
+    }
+  ]
+}
