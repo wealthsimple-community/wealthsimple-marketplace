@@ -48,6 +48,29 @@ for (const { file, manifest, sourceFor } of marketplaceFiles) {
   }
 }
 
+const openAiMarketplace = JSON.parse(
+  await fs.readFile(path.join(root, ".agents/plugins/marketplace.json"), "utf8"),
+);
+const openAiSource = openAiMarketplace.plugins.find(({ name }) => name === "wealthsimple")?.source?.path;
+if (!isName(openAiSource)) fail("OpenAI marketplace must include the wealthsimple plugin");
+
+const mcpFile = path.join(openAiSource, "mcp.json");
+const mcp = JSON.parse(await fs.readFile(path.join(root, mcpFile), "utf8"));
+const server = mcp.mcpServers?.wealthsimple;
+const auth = server?.extensions?.["com.openai"]?.auth;
+if (
+  server?.type !== "streamable-http" ||
+  server.url !== "https://mcp.wealthsimple.com/mcp" ||
+  auth?.type !== "oauth" ||
+  auth.authorizationUrl !== "https://mcp.wealthsimple.com/api/oauth/authorize" ||
+  auth.tokenUrl !== "https://mcp.wealthsimple.com/api/oauth/token" ||
+  auth.authorizationServerBase !== "https://mcp.wealthsimple.com" ||
+  auth.resource !== "https://mcp.wealthsimple.com" ||
+  auth.client?.mode !== "cimd"
+) {
+  fail(`${mcpFile} must declare the Wealthsimple OpenAI OAuth configuration`);
+}
+
 for (const target of [".", "plugins/wealthsimple", "plugins/wealthsimple/skills"]) {
   const result = spawnSync("claude", ["plugin", "validate", "--strict", target], {
     cwd: root,

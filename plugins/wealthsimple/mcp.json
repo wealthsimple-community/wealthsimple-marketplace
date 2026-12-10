@@ -3,7 +3,21 @@
   "mcpServers": {
     "wealthsimple": {
       "type": "streamable-http",
-      "url": "https://mcp.wealthsimple.com/mcp"
+      "url": "https://mcp.wealthsimple.com/mcp",
+      "extensions": {
+        "com.openai": {
+          "auth": {
+            "type": "oauth",
+            "authorizationUrl": "https://mcp.wealthsimple.com/api/oauth/authorize",
+            "tokenUrl": "https://mcp.wealthsimple.com/api/oauth/token",
+            "authorizationServerBase": "https://mcp.wealthsimple.com",
+            "resource": "https://mcp.wealthsimple.com",
+            "client": {
+              "mode": "cimd"
+            }
+          }
+        }
+      }
     }
   }
 }
